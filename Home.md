@@ -386,6 +386,12 @@ Following the updated Test 3 instructions, I generated VCF statistics using both
 2. The original chromosome 9 SV calls generated during class.
 3. Chromosome 9 SV calls extracted from the whole-genome analysis.
 
+I generated the VCF statistics from the comparison directory:
+
+```bash
+cd /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison
+```
+
 ### Whole-Genome VCF
 
 The whole-genome VCF was:
@@ -445,8 +451,6 @@ Whole-genome SURVIVOR statistics:
 /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/wholegenome.survivor.stats.txt
 ```
 
----
-
 ### Original Chromosome 9 Class VCF
 
 The original chromosome 9 VCF from class was:
@@ -505,7 +509,6 @@ Original Chr09 SURVIVOR statistics:
 ```text
 /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_class.survivor.stats.txt
 ```
-
 ---
 
 ## 11. Extracting Chromosome 9 from the Whole-Genome VCF
