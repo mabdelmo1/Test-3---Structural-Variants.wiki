@@ -87,8 +87,6 @@ Supplementary alignments | 4,331,364 | 615,357
 Error rate | 0.1235409 | 0.05733621
 Average read length | 14,866 | 14,866
 
-<p><span>The chromosome 9 SV count decreased from </span><strong><span>30,095 to 6,077</span></strong><span>, a reduction of </span><strong><span>24,018 calls</span></strong><span>, or approximately </span><strong><span>80%</span></strong><span>.</span></p><p><span>I saved this comparison as a tab-separated file:</span></p><pre><code><span>cd /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison
-
 <html>
 <body>
 <!--StartFragment--><h2><span>8. Structural-Variant Calling with cuteSV</span></h2><p><span>After confirming that the whole-genome BAM was produced correctly, I used cuteSV to call structural variants.</span></p><p><span>Working directory:</span></p><pre><code><span>cd /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv</span></code></pre><p><span>I created </span><code><span>cutesv_wholegenome.qsh</span></code><span>:</span></p><pre><code><span>#!/bin/bash
