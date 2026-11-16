@@ -366,107 +366,155 @@ The resulting VCF was:
 
 ---
 
-## 10. VCF Statistics with SURVIVOR
+## 10. VCF Statistics with bcftools and SURVIVOR
 
-I generated SV statistics with:
+Following the updated Test 3 instructions, I generated VCF statistics using both **bcftools** and **SURVIVOR** for three datasets:
+
+1. The whole-genome SV calls.
+2. The original chromosome 9 SV calls generated during class.
+3. Chromosome 9 SV calls extracted from the whole-genome analysis.
+
+### Whole-Genome VCF
+
+The whole-genome VCF was:
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf
+```
+
+I generated bcftools statistics with:
+
+```bash
+bcftools stats \
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf \
+> wholegenome.bcftools.stats.txt
+```
+
+The bcftools summary reported:
+
+```text
+number of samples:  1
+number of records:  77345
+number of SNPs:     0
+number of MNPs:     0
+number of indels:   74539
+number of others:   471
+```
+
+The whole-genome SURVIVOR analysis reported:
+
+```text
+Total = 77,345
+DEL   = 41,179
+DUP   = 145
+INS   = 33,360
+INV   = 326
+TRA   = 2,335
+```
+
+Whole-genome bcftools statistics:
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/wholegenome.bcftools.stats.txt
+```
+
+Whole-genome SURVIVOR statistics:
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/wholegenome.survivor.stats.txt
+```
+
+---
+
+### Original Chromosome 9 Class VCF
+
+The original chromosome 9 VCF from class was:
+
+```text
+/lustre/isaac24/proj/UTK0505/module3_data/analyses/03_cutesv/CherBrave3.vcf
+```
+
+I generated bcftools statistics using:
+
+```bash
+bcftools stats \
+/lustre/isaac24/proj/UTK0505/module3_data/analyses/03_cutesv/CherBrave3.vcf \
+> chr09_class.bcftools.stats.txt
+```
+
+The bcftools summary reported:
+
+```text
+number of samples:  1
+number of records:  30095
+number of SNPs:     0
+number of MNPs:     0
+number of indels:   29362
+number of others:   733
+```
+
+I generated SURVIVOR statistics using:
 
 ```bash
 SURVIVOR stats \
-  CherBrave3.wholegenome.vcf \
-  -1 -1 -1 \
-  CherBrave3.wholegenome.vcf.stats.txt
-```
-
-### Required VCF Statistics File
-
-```text
-/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf.stats.txt
+/lustre/isaac24/proj/UTK0505/module3_data/analyses/03_cutesv/CherBrave3.vcf \
+-1 -1 -1 \
+chr09_class.survivor.stats.txt
 ```
 
 SURVIVOR reported:
 
 ```text
-Total   DEL     DUP   INS     INV   TRA
-77345   41179   145   33360   326   2335
+Total = 30,095
+DEL   = 15,608
+DUP   = 529
+INS   = 13,754
+INV   = 204
+TRA   = 0
 ```
 
-I also confirmed the SV types directly from the VCF:
-
-```bash
-grep -v '^#' CherBrave3.wholegenome.vcf \
-  | grep -o 'SVTYPE=[^;]*' \
-  | sort \
-  | uniq -c
-```
-
-Result:
+bcftools statistics:
 
 ```text
-2335  SVTYPE=BND
-41179 SVTYPE=DEL
-145   SVTYPE=DUP
-33360 SVTYPE=INS
-326   SVTYPE=INV
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_class.bcftools.stats.txt
 ```
 
-The complete genome therefore contained **77,345 SV calls**.
+SURVIVOR statistics:
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_class.survivor.stats.txt
+```
 
 ---
 
-## 11. Whole-Genome SV Size Distribution
+## 11. Extracting Chromosome 9 from the Whole-Genome VCF
 
-The SURVIVOR statistics file gave the following size distribution:
+To make a direct comparison with the class chromosome 9 analysis, I extracted chromosome 9 from the whole-genome VCF.
 
-| Size | DEL | DUP | INV | INS | TRA |
-|---|---:|---:|---:|---:|---:|
-| 0-50 bp | 14,827 | 0 | 0 | 12,820 | 2,335 |
-| 50-100 bp | 9,141 | 0 | 0 | 8,124 | 0 |
-| 100-1,000 bp | 9,531 | 3 | 103 | 8,421 | 0 |
-| 1,000-10,000 bp | 5,832 | 62 | 96 | 3,871 | 0 |
-| >10,000 bp | 1,848 | 80 | 127 | 124 | 0 |
-
----
-
-## 12. Extracting Chromosome 9 from the Whole-Genome VCF
-
-Because the original lab used chromosome 9 only, I compared the chromosome 9 calls from the whole-genome analysis with the chromosome 9-only lab run.
-
-First, I confirmed the chromosome names in the whole-genome VCF:
+Because region-based extraction with bcftools requires a compressed and indexed VCF, I first compressed and indexed the whole-genome VCF:
 
 ```bash
-grep -v '^#' CherBrave3.wholegenome.vcf | cut -f1 | sort -u
+bgzip -c \
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf \
+> CherBrave3.wholegenome.vcf.gz
+
+tabix -p vcf CherBrave3.wholegenome.vcf.gz
 ```
 
-The VCF contained chromosomes 1 through 11, including:
-
-```text
-AppSpring_1.0.0_Hap1_Chr09
-```
-
-I counted the SV types specifically on chromosome 9:
+I then extracted chromosome 9:
 
 ```bash
-awk '$1=="AppSpring_1.0.0_Hap1_Chr09"' CherBrave3.wholegenome.vcf \
-  | grep -o 'SVTYPE=[^;]*' \
-  | sort \
-  | uniq -c
+bcftools view \
+-r AppSpring_1.0.0_Hap1_Chr09 \
+-Ov \
+-o CherBrave3.wholegenome.Chr09.vcf \
+CherBrave3.wholegenome.vcf.gz
 ```
 
-Result:
-
-```text
-92   SVTYPE=BND
-3392 SVTYPE=DEL
-10   SVTYPE=DUP
-2562 SVTYPE=INS
-21   SVTYPE=INV
-```
-
-I counted the total number of chromosome 9 SV records with:
+I confirmed the number of records using:
 
 ```bash
-awk '$1=="AppSpring_1.0.0_Hap1_Chr09"' \
-  CherBrave3.wholegenome.vcf | wc -l
+grep -v '^#' CherBrave3.wholegenome.Chr09.vcf | wc -l
 ```
 
 Result:
@@ -475,39 +523,82 @@ Result:
 6077
 ```
 
+The chromosome 9 VCF extracted from the whole-genome analysis was:
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/CherBrave3.wholegenome.Chr09.vcf
+```
+
 ---
 
-## 13. Chromosome 9 SV Comparison
+## 12. Statistics for Chromosome 9 Extracted from the Whole-Genome VCF
 
-The original chromosome 9 lab VCF was:
-
-```text
-/lustre/isaac24/proj/UTK0505/module3_data/analyses/03_cutesv/CherBrave3.vcf
-```
-
-I counted the original lab SV types using:
+I generated bcftools statistics with:
 
 ```bash
-grep -v '^#' \
-/lustre/isaac24/proj/UTK0505/module3_data/analyses/03_cutesv/CherBrave3.vcf \
-  | grep -o 'SVTYPE=[^;]*' \
-  | sort \
-  | uniq -c
+bcftools stats \
+CherBrave3.wholegenome.Chr09.vcf \
+> chr09_from_wholegenome.bcftools.stats.txt
 ```
 
-The original chromosome 9 run contained:
+The bcftools summary reported:
 
 ```text
-DEL = 15,608
-DUP = 529
-INS = 13,754
-INV = 204
-TOTAL = 30,095
+number of samples:  1
+number of records:  6077
+number of SNPs:     0
+number of MNPs:     0
+number of indels:   5954
+number of others:   31
 ```
 
-### Chromosome 9 Comparison
+I also generated SURVIVOR statistics:
 
-| SV type | Chr9-only mapping | Chr9 after whole-genome mapping |
+```bash
+SURVIVOR stats \
+CherBrave3.wholegenome.Chr09.vcf \
+-1 -1 -1 \
+chr09_from_wholegenome.survivor.stats.txt
+```
+
+SURVIVOR reported:
+
+```text
+Total = 6,077
+DEL   = 3,392
+DUP   = 10
+INS   = 2,562
+INV   = 21
+TRA   = 92
+```
+
+bcftools statistics:
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_from_wholegenome.bcftools.stats.txt
+```
+
+SURVIVOR statistics:
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_from_wholegenome.survivor.stats.txt
+```
+
+---
+
+## 13. Comparison of Whole-Genome and Chromosome 9 SV Statistics
+
+The three analyses produced the following total numbers of SV records:
+
+| Analysis | Number of SV records |
+|---|---:|
+| Whole-genome mapping | 77,345 |
+| Chr09-only class mapping | 30,095 |
+| Chr09 from whole-genome mapping | 6,077 |
+
+For the direct chromosome 9 comparison:
+
+| SV type | Chr09-only class mapping | Chr09 after whole-genome mapping |
 |---|---:|---:|
 | DEL | 15,608 | 3,392 |
 | INS | 13,754 | 2,562 |
@@ -516,17 +607,33 @@ TOTAL = 30,095
 | BND/TRA | 0 | 92 |
 | **TOTAL** | **30,095** | **6,077** |
 
-The chromosome 9 SV count decreased from **30,095 to 6,077**, a reduction of **24,018 calls**, or approximately **80%**.
+The chromosome 9 SV count decreased from **30,095 to 6,077**, a difference of **24,018 calls**, or approximately an **80% reduction**.
 
-I saved this comparison as a tab-separated file:
+The SURVIVOR size distributions also differed substantially.
 
-```bash
-cd /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison
+### Original Chr09 Class Analysis
 
-printf "SV_type\tChr9_only\tWhole_genome_Chr9\nDEL\t15608\t3392\nINS\t13754\t2562\nDUP\t529\t10\nINV\t204\t21\nBND_TRA\t0\t92\nTOTAL\t30095\t6077\n" > chr9_sv_comparison.tsv
+```text
+Size            DEL    DUP   INV   INS    TRA
+0-50 bp         3892     0     3   3836     0
+50-100 bp       3110     0     4   3030     0
+100-1000 bp     5529   104    57   4115     0
+1000-10000 bp   2411   338    73   2712     0
+10000+ bp        666    87    67     61     0
 ```
 
-Full path:
+### Chr09 Extracted from Whole-Genome Analysis
+
+```text
+Size            DEL   DUP   INV   INS   TRA
+0-50 bp         1217     0     0   996    92
+50-100 bp        706     0     0   614     0
+100-1000 bp      792     0     5   633     0
+1000-10000 bp    512     4     7   307     0
+10000+ bp        165     6     9    12     0
+```
+
+I saved the chromosome 9 comparison table at:
 
 ```text
 /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr9_sv_comparison.tsv
