@@ -4,9 +4,6 @@
 
 For Test 3, I chose **Option 1: Structural Variants**. The goal was to repeat the Cherokee Brave structural-variant workflow from the class lab, but this time map the reads against the **complete Appalachian Spring reference genome** rather than chromosome 9 alone.
 
-In the original lab, the Cherokee Brave HiFi reads were mapped only to chromosome 9. Because the reads came from the whole genome, I wanted to see how giving them the complete reference affected the mapping statistics and the number of structural variants called on chromosome 9.
-
-I used the already-trimmed Cherokee Brave reads from the lab and did not rerun fastplong.
 
 ---
 
