@@ -136,19 +136,77 @@ cuteSV \
 41179 SVTYPE=DEL
 145   SVTYPE=DUP
 33360 SVTYPE=INS
-326   SVTYPE=INV</span></code></pre><p><span>The complete genome therefore contained </span><strong><span>77,345 SV calls</span></strong><span>.</span></p><div><hr></div><h2><span><html>
+326   SVTYPE=INV</span></code></pre><p><span><html>
 <body>
-<!--StartFragment--><h2><span>11. Whole-Genome SV Size Distribution</span></h2><p><span>The SURVIVOR statistics file contained:</span></p>
+<html>
+<body>
+<!--StartFragment--><div><div><div><p><span>The complete genome therefore contained </span><strong><span>77,345 SV calls</span></strong><span>.</span></p><div><hr></div><h2><span>11. Whole-Genome SV Size Distribution</span></h2><p><span>The SURVIVOR statistics file contained:</span></p>
 Size | DEL | DUP | INV | INS | TRA
 -- | -- | -- | -- | -- | --
 0-50 bp | 14,827 | 0 | 0 | 12,820 | 2,335
 50-100 bp | 9,141 | 0 | 0 | 8,124 | 0
 100-1,000 bp | 9,531 | 3 | 103 | 8,421 | 0
 1,000-10,000 bp | 5,832 | 62 | 96 | 3,871 | 0
+<html>
+<body>
+<!--StartFragment-->
 >10,000 bp | 1,848 | 80 | 127 | 124 | 0
+-- | -- | -- | -- | -- | --
+
+
+<div><hr></div><h2><span>12. Extracting Chromosome 9 from the Whole-Genome VCF</span></h2><p><span>Because the original lab used chromosome 9 only, I compared the chromosome 9 calls from the whole-genome analysis with the chromosome 9-only lab run.</span></p><p><span>First, I confirmed the chromosome names in the whole-genome VCF:</span></p><pre><code><span>grep -v '^#' CherBrave3.wholegenome.vcf | cut -f1 | sort -u</span></code></pre><p><span>The VCF contained chromosomes 1 through 11, including:</span></p><pre><code><span>AppSpring_1.0.0_Hap1_Chr09</span></code></pre><p><span>I then counted the SV types specifically on chromosome 9:</span></p><pre><code><span>awk '$1=="AppSpring_1.0.0_Hap1_Chr09"' CherBrave3.wholegenome.vcf \
+  | grep -o 'SVTYPE=[^;]*' \
+  | sort \
+  | uniq -c</span></code></pre><p><span>Result:</span></p><pre><code><span>92   SVTYPE=BND
+3392 SVTYPE=DEL
+10   SVTYPE=DUP
+2562 SVTYPE=INS
+21   SVTYPE=INV</span></code></pre><p><span>I counted the total number of chromosome 9 SV records with:</span></p><pre><code><span>awk '$1=="AppSpring_1.0.0_Hap1_Chr09"' \
+  CherBrave3.wholegenome.vcf | wc -l</span></code></pre><p><span>Result:</span></p><!--EndFragment-->
+</body>
+</html>6077
+
+<html>
+<body>
+<!--StartFragment--><p><span>Result:</span></p><pre><code><span>6077</span></code></pre><div><hr></div><h2><span>13. Chromosome 9 SV Comparison</span></h2><p><span>The original chromosome 9 lab VCF was:</span></p><pre><code><span>/lustre/isaac24/proj/UTK0505/module3_data/analyses/03_cutesv/CherBrave3.vcf</span></code></pre><p><span>I counted the original lab SV types using:</span></p><pre><code><span>grep -v '^#' \
+/lustre/isaac24/proj/UTK0505/module3_data/analyses/03_cutesv/CherBrave3.vcf \
+  | grep -o 'SVTYPE=[^;]*' \
+  | sort \
+  | uniq -c</span></code></pre><p><span>The original chromosome 9 run contained:</span></p><pre><code><span>DEL = 15,608
+DUP = 529
+INS = 13,754
+INV = 204</span></code></pre><p><span>The total was:</span></p><pre><code><span>30,095</span></code></pre><h3><span>Chromosome 9 Comparison</span></h3>
+SV type | Chr9-only mapping | Chr9 after whole-genome mapping
+-- | -- | --
+DEL | 15,608 | 3,392
+INS | 13,754 | 2,562
+DUP | 529 | 10
+INV | 204 | 21
+BND/TRA | 0 | 92
+TOTAL | 30,095 | 6,077
 
 <p><span>The chromosome 9 SV count decreased from </span><strong><span>30,095 to 6,077</span></strong><span>, a reduction of </span><strong><span>24,018 calls</span></strong><span>, or approximately </span><strong><span>80%</span></strong><span>.</span></p><p><span>I saved this comparison as a tab-separated file:</span></p><pre><code><span>cd /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison
 
-printf "SV_type\tChr9_only\tWhole_genome_Chr9\nDEL\t15608\t3392\nINS\t13754\t2562\nDUP\t529\t10\nINV\t204\t21\nBND_TRA\t0\t92\nTOTAL\t30095\t6077\n" &gt; chr9_sv_comparison.tsv</span></code></pre><p><span>Full path:</span></p><pre><code><span>/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr9_sv_comparison.tsv</span></code></pre><div><hr></div><h2><span>14. Reflection</span></h2><p><span>The chromosome 9-only mapping now looks very different after comparing it with the whole-genome run. The same 2,172,689 reads were used in both analyses, but only 1,947,086 mapped when chromosome 9 was the only reference, compared with 2,170,860 when the complete genome was available. The number of unmapped reads dropped from 225,603 to only 1,829. The chromosome 9-only run also had 6,204,293 non-primary alignments and 4,331,364 supplementary alignments, compared with 1,269,088 and 615,357, respectively, in the whole-genome run. The alignment error rate also dropped from 0.1235 to 0.0573. These values are red flags because they suggest that many reads did not have an appropriate place to map when chromosome 9 was the only reference.</span></p><p><span>The SV calls show the same pattern. In the original lab, chromosome 9 had 30,095 SV calls: 15,608 deletions, 13,754 insertions, 529 duplications, and 204 inversions. After mapping the reads to the complete genome, chromosome 9 had only 6,077 calls: 3,392 deletions, 2,562 insertions, 10 duplications, 21 inversions, and 92 breakends. This is about an 80% reduction. My interpretation is that many of the original chromosome 9 calls were likely caused by reads from other chromosomes mapping to similar regions on chromosome 9 because their true genomic locations were missing from the reference. Those unusual or split alignments could then be interpreted by cuteSV as structural variation.</span></p><p><span>There are situations where only a partial reference may be available. For example, a poorly studied organism may only have a draft assembly, some chromosomes may still be missing, or a project may only have a targeted genomic region available. Based on these results, I would be cautious about interpreting structural variants from that type of reference. In this experiment, using only chromosome 9 increased the apparent number of chromosome 9 SVs from 6,077 to 30,095. If I did not know the reference was incomplete, I could incorrectly conclude that chromosome 9 was extremely structurally different between Cherokee Brave and Appalachian Spring. This comparison shows that the completeness of the reference genome can strongly affect both read mapping and the biological conclusions made from structural-variant calling.</span></p><div><hr></div><h2><span>15. Main Output Files</span></h2><h3><span>BAM</span></h3><pre><code><span>/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/01_wholegenome_minimap2/CherBrave3.wholegenome.bam</span></code></pre><h3><span>BAM Statistics</span></h3><pre><code><span>/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/01_wholegenome_minimap2/CherBrave3.wholegenome.stats.txt</span></code></pre><h3><span>BAM Coverage</span></h3><pre><code><span>/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/01_wholegenome_minimap2/CherBrave3.wholegenome.coverage.txt</span></code></pre><h3><span>Whole-Genome VCF</span></h3><pre><code><span>/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf</span></code></pre><h3><span>VCF Statistics</span></h3><pre><code><span>/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf.stats.txt</span></code></pre><h3><span>Chromosome 9 Comparison Table</span></h3><pre><code><span>/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr9_sv_comparison.tsv</span></code></pre><!--EndFragment-->
-</body>
-</html>
+printf "SV_type\tChr9_only\tWhole_genome_Chr9\nDEL\t15608\t3392\nINS\t13754\t2562\nDUP\t529\t10\nINV\t204\t21\nBND_TRA\t0\t92\nTOTAL\t30095\t6077\n" &gt; chr9_sv_comparison.tsv</span></code></pre><p><span>Full path:
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr9_sv_comparison.tsv
+
+14. Reflection
+The chromosome 9-only mapping now looks very different after comparing it with the whole-genome run. The same 2,172,689 reads were used in both analyses, but only 1,947,086 mapped when chromosome 9 was the only reference, compared with 2,170,860 when the complete genome was available. The number of unmapped reads dropped from 225,603 to only 1,829. The chromosome 9-only run also had 6,204,293 non-primary alignments and 4,331,364 supplementary alignments, compared with 1,269,088 and 615,357, respectively, in the whole-genome run. The alignment error rate also dropped from 0.1235 to 0.0573. These values are red flags because they suggest that many reads did not have an appropriate place to map when chromosome 9 was the only reference.
+
+The SV calls show the same pattern. In the original lab, chromosome 9 had 30,095 SV calls: 15,608 deletions, 13,754 insertions, 529 duplications, and 204 inversions. After mapping the reads to the complete genome, chromosome 9 had only 6,077 calls: 3,392 deletions, 2,562 insertions, 10 duplications, 21 inversions, and 92 breakends. This is about an 80% reduction. My interpretation is that many of the original chromosome 9 calls were likely caused by reads from other chromosomes mapping to similar regions on chromosome 9 because their true genomic locations were missing from the reference. Those unusual or split alignments could then be interpreted by cuteSV as structural variation.
+
+There are situations where only a partial reference may be available. For example, a poorly studied organism may only have a draft assembly, some chromosomes may still be missing, or a project may only have a targeted genomic region available. Based on these results, I would be cautious about interpreting structural variants from that type of reference. In this experiment, using only chromosome 9 increased the apparent number of chromosome 9 SVs from 6,077 to 30,095. If I did not know the reference was incomplete, I could incorrectly conclude that chromosome 9 was extremely structurally different between Cherokee Brave and Appalachian Spring. This comparison shows that the completeness of the reference genome can strongly affect both read mapping and the biological conclusions made from structural-variant calling.
+
+15. Main Output Files
+BAM
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/01_wholegenome_minimap2/CherBrave3.wholegenome.bam
+BAM Statistics
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/01_wholegenome_minimap2/CherBrave3.wholegenome.stats.txt
+BAM Coverage
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/01_wholegenome_minimap2/CherBrave3.wholegenome.coverage.txt
+Whole-Genome VCF
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf
+VCF Statistics
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf.stats.txt
+Chromosome 9 Comparison Table
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr9_sv_comparison.tsv
