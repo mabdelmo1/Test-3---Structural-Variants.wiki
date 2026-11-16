@@ -142,7 +142,9 @@ cuteSV \
 <body>
 <!--StartFragment--><h2><span><html>
 <body>
-<!--StartFragment--><h2 data-pm-slice="1 1 []"><span>11. Whole-Genome SV Size Distribution</span></h2><p><span>The SURVIVOR statistics file gave the following size distribution:</span></p>
+<!--StartFragment--><h2 data-pm-slice="1 1 []"><span><html>
+<body>
+<!--StartFragment--><h2>11. Whole-Genome SV Size Distribution</h2><p>The SURVIVOR statistics file gave the following size distribution:</p><div><div><div>
 Size | DEL | DUP | INV | INS | TRA
 -- | -- | -- | -- | -- | --
 0-50 bp | 14,827 | 0 | 0 | 12,820 | 2,335
@@ -150,6 +152,10 @@ Size | DEL | DUP | INV | INS | TRA
 100-1,000 bp | 9,531 | 3 | 103 | 8,421 | 0
 1,000-10,000 bp | 5,832 | 62 | 96 | 3,871 | 0
 >10,000 bp | 1,848 | 80 | 127 | 124 | 0
+
+</div></div></div><!--EndFragment-->
+</body>
+</html>
 
 <p><span>The chromosome 9 SV count decreased from </span><strong><span>30,095 to 6,077</span></strong><span>, a reduction of </span><strong><span>24,018 calls</span></strong><span>, or approximately </span><strong><span>80%</span></strong><span>.</span></p><p><span>I saved this comparison as a tab-separated file:</span></p><pre><code class="language-bash"><span>cd /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison
 
