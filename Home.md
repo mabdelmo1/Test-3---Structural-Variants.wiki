@@ -9,7 +9,7 @@ For Test 3, I chose **Option 1: Structural Variants**. The goal was to repeat th
 
 ## 1. Project Setup
 
-I created a separate directory for the Test 3 analysis.
+I created a directory for the Test 3 analysis.
 
 ```bash
 cd /lustre/isaac24/proj/UTK0505/mabdelmo
