@@ -85,15 +85,20 @@ This confirmed that the minimap2 index corresponded to the same whole-genome ref
 
 ## 3. Software
 
-I used the `svs` conda environment.
+I used the `svs` conda environment for the structural-variant analysis.
 
 ```bash
 conda activate svs
+```
 
+I checked the locations of the main programs used in the workflow:
+
+```bash
 which minimap2
 which samtools
 which cuteSV
 which SURVIVOR
+which bcftools
 ```
 
 Software versions used:
@@ -102,6 +107,13 @@ Software versions used:
 minimap2 2.31-r1302
 samtools 1.24
 cuteSV 2.1.4
+bcftools 1.25
+```
+
+I also confirmed the bcftools version directly with:
+
+```bash
+bcftools --version
 ```
 
 ---
