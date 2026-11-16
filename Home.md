@@ -401,7 +401,16 @@ number of indels:   74539
 number of others:   471
 ```
 
-The whole-genome SURVIVOR analysis reported:
+I generated whole-genome SURVIVOR statistics with:
+
+```bash
+SURVIVOR stats \
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf \
+-1 -1 -1 \
+wholegenome.survivor.stats.txt
+```
+
+The SURVIVOR analysis reported:
 
 ```text
 Total = 77,345
@@ -434,7 +443,7 @@ The original chromosome 9 VCF from class was:
 /lustre/isaac24/proj/UTK0505/module3_data/analyses/03_cutesv/CherBrave3.vcf
 ```
 
-I generated bcftools statistics using:
+I generated bcftools statistics with:
 
 ```bash
 bcftools stats \
@@ -453,7 +462,7 @@ number of indels:   29362
 number of others:   733
 ```
 
-I generated SURVIVOR statistics using:
+I generated SURVIVOR statistics with:
 
 ```bash
 SURVIVOR stats \
@@ -473,13 +482,13 @@ INV   = 204
 TRA   = 0
 ```
 
-bcftools statistics:
+Original Chr09 bcftools statistics:
 
 ```text
 /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_class.bcftools.stats.txt
 ```
 
-SURVIVOR statistics:
+Original Chr09 SURVIVOR statistics:
 
 ```text
 /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_class.survivor.stats.txt
@@ -683,10 +692,46 @@ This comparison also shows why reference completeness is important when interpre
 /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf
 ```
 
-### VCF Statistics
+### Whole-Genome bcftools Statistics
 
 ```text
-/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/02_cutesv/CherBrave3.wholegenome.vcf.stats.txt
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/wholegenome.bcftools.stats.txt
+```
+
+### Whole-Genome SURVIVOR Statistics
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/wholegenome.survivor.stats.txt
+```
+
+### Original Chr09 bcftools Statistics
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_class.bcftools.stats.txt
+```
+
+### Original Chr09 SURVIVOR Statistics
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_class.survivor.stats.txt
+```
+
+### Chr09 Extracted from Whole-Genome VCF
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/CherBrave3.wholegenome.Chr09.vcf
+```
+
+### Chr09-from-Whole-Genome bcftools Statistics
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_from_wholegenome.bcftools.stats.txt
+```
+
+### Chr09-from-Whole-Genome SURVIVOR Statistics
+
+```text
+/lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr09_from_wholegenome.survivor.stats.txt
 ```
 
 ### Chromosome 9 Comparison Table
