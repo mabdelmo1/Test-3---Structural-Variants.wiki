@@ -633,9 +633,24 @@ For the direct chromosome 9 comparison:
 
 The chromosome 9 SV count decreased from **30,095 to 6,077**, a difference of **24,018 calls**, or approximately an **80% reduction**.
 
-The SURVIVOR size distributions also differed substantially.
+### Whole-Genome SURVIVOR Size Distribution
 
-### Original Chr09 Class Analysis
+The whole-genome SURVIVOR statistics showed the following SV size classes:
+
+```text
+Size            DEL     DUP   INV   INS      TRA
+0-50 bp         14827     0     0   12820    2335
+50-100 bp        9141     0     0    8124       0
+100-1000 bp      9531     3   103    8421       0
+1000-10000 bp    5832    62    96    3871       0
+10000+ bp        1848    80   127     124       0
+```
+
+The whole-genome analysis was dominated by **deletions and insertions**, especially in the smaller size classes. Deletions were more common than insertions overall, and most duplications and inversions were found in the larger size categories. SURVIVOR also reported **2,335 TRA/BND records** in the 0-50 bp row. These are breakend or translocation-type records rather than ordinary short insertions or deletions, so I did not interpret that size category as meaning that all of these events were simple 0-50 bp sequence changes.
+
+### Original Chr09 Class SURVIVOR Size Distribution
+
+The chromosome 9-only class analysis produced:
 
 ```text
 Size            DEL    DUP   INV   INS    TRA
@@ -646,7 +661,11 @@ Size            DEL    DUP   INV   INS    TRA
 10000+ bp        666    87    67     61     0
 ```
 
-### Chr09 Extracted from Whole-Genome Analysis
+The chromosome 9-only analysis contained large numbers of deletions and insertions across nearly every size class. The **100-1000 bp** category contained the largest number of deletions, while insertions were also common across the smaller and intermediate size classes.
+
+### Chr09 Extracted from Whole-Genome SURVIVOR Size Distribution
+
+After whole-genome mapping, chromosome 9 produced:
 
 ```text
 Size            DEL   DUP   INV   INS   TRA
@@ -657,12 +676,15 @@ Size            DEL   DUP   INV   INS   TRA
 10000+ bp        165     6     9    12     0
 ```
 
+What stood out most was that the number of chromosome 9 SVs decreased across almost every size class after the reads were mapped to the complete genome. This was especially noticeable for deletions and insertions. For example, the **100-1000 bp deletion count decreased from 5,529 to 792**, and the corresponding insertion count decreased from **4,115 to 633**. The larger duplication and inversion counts also decreased substantially.
+
+Together with the improved mapping statistics, this pattern supports the idea that restricting the reference to chromosome 9 caused many reads from other genomic regions to map incorrectly or ambiguously to chromosome 9, which likely inflated the apparent number of SVs in the original class analysis. However, I would not assume that every SV that disappeared was necessarily a false positive.
+
 I saved the chromosome 9 comparison table at:
 
 ```text
 /lustre/isaac24/proj/UTK0505/mabdelmo/test3_sv/03_comparison/chr9_sv_comparison.tsv
 ```
-
 ---
 
 ## 14. Reflection
